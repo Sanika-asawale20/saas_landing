@@ -1,0 +1,227 @@
+/* ============================================
+   About.module.css
+   ============================================ */
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-20);
+  align-items: center;
+}
+
+/* ── Text Column ──────────────────────────── */
+.textCol {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: 
+    opacity 0.8s var(--transition-base),
+    transform 0.8s var(--transition-base);
+}
+
+.textCol.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+  letter-spacing: -0.02em;
+}
+
+/* Coral underline highlight — "Tomorrow" */
+.hlUnderline {
+  position: relative;
+  display: inline-block;
+}
+
+.hlUnderline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0.15em;
+  width: 100%;
+  height: 0.1em;
+  background-color: var(--color-coral);
+  border-radius: var(--radius-full);
+  z-index: -1;
+}
+
+.body {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: var(--space-10);
+}
+
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color var(--transition-fast);
+}
+
+.readMore::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text);
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.readMore:hover {
+  color: var(--color-coral);
+}
+
+.readMore:hover::after {
+  background-color: var(--color-coral);
+  transform: scaleX(0.5);
+}
+
+.arrow {
+  transition: transform var(--transition-fast);
+}
+
+.readMore:hover .arrow {
+  transform: translateX(6px);
+}
+
+/* ── Image Column ─────────────────────────── */
+.imageCol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: 
+    opacity 0.8s var(--transition-base) 0.1s,
+    transform 0.8s var(--transition-base) 0.1s;
+}
+
+.imageCol.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mainImage {
+  position: relative;
+  z-index: 2;
+  width: min(400px, 85vw) !important;
+  height: min(400px, 85vw) !important;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-full);
+}
+
+/* Pink glow blob */
+.blob {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(255, 179, 209, 0.6) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(20px);
+}
+
+/* Triangles */
+.triangleTop {
+  position: absolute;
+  top: -10px;
+  right: 10%;
+  width: 50px;
+  height: 45px;
+  z-index: 3;
+  opacity: 0.9;
+}
+
+.triangleBottom {
+  position: absolute;
+  bottom: 10%;
+  left: 5%;
+  width: 40px;
+  height: 35px;
+  z-index: 3;
+  opacity: 0.8;
+}
+
+/* Decorative curl line */
+.curlLine {
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  width: 200px;
+  height: 100px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 992px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+    text-align: center;
+  }
+
+  .imageCol {
+    order: -1;
+    transform: translateY(30px);
+  }
+
+  .imageCol.visible {
+    transform: translateY(0);
+  }
+
+  .textCol {
+    transform: translateY(30px);
+  }
+
+  .textCol.visible {
+    transform: translateY(0);
+  }
+
+  .body {
+    margin-inline: auto;
+  }
+
+  .readMore {
+    justify-content: center;
+  }
+
+  .curlLine {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainImage {
+    width: 300px !important;
+    height: 300px !important;
+  }
+
+  .triangleTop,
+  .triangleBottom {
+    display: none;
+  }
+}

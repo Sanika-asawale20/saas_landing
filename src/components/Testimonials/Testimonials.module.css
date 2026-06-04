@@ -1,0 +1,183 @@
+/* ============================================
+   Testimonials.module.css
+   ============================================ */
+
+.inner {
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+/* ── Heading ──────────────────────────────── */
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+  margin-bottom: var(--space-12);
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+/* Yellow underline highlight — "About Us" */
+.hlUnderline {
+  position: relative;
+  display: inline-block;
+}
+
+.hlUnderline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0.15em;
+  width: 100%;
+  height: 0.1em;
+  background-color: var(--color-yellow-hl);
+  border-radius: var(--radius-full);
+  z-index: -1;
+}
+
+/* ── Quote Block ──────────────────────────── */
+.quote {
+  position: relative;
+  text-align: center;
+  padding: var(--space-12);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  max-width: 680px;
+  margin-inline: auto;
+  transition: transform var(--transition-base);
+}
+
+.quote:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.quoteText {
+  font-size: var(--fs-md);
+  color: var(--color-text);
+  line-height: 1.7;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.quoteIcon {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--color-coral);
+  font-weight: 800;
+  display: block;
+  opacity: 0.15;
+}
+
+.quoteIcon--open {
+  text-align: left;
+  margin-bottom: -var(--space-8);
+}
+
+.quoteIcon--close {
+  text-align: right;
+  transform: scaleX(-1);
+  margin-top: var(--space-2);
+}
+
+/* ── Avatar Columns ───────────────────────── */
+.avatarsLeft,
+.avatarsRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  align-items: center;
+  opacity: 0;
+  transition: opacity 1s var(--transition-base), transform 1s var(--transition-base);
+}
+
+.avatarsLeft { transform: translateX(-30px); }
+.avatarsRight { transform: translateX(30px); }
+
+.avatarsLeft.visible,
+.avatarsRight.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Individual avatar slight offsets and floating effects */
+.avatarLeft1  { transform: translateX(-15px); animation: float 5s ease-in-out infinite; }
+.avatarLeft2  { transform: translateX(10px);  animation: float 6s ease-in-out infinite 0.5s; }
+.avatarLeft3  { transform: translateX(-5px);  animation: float 5.5s ease-in-out infinite 1s; }
+
+.avatarRight1 { transform: translateX(15px);  animation: float 6s ease-in-out infinite 0.2s; }
+.avatarRight2 { transform: translateX(-10px); animation: float 5s ease-in-out infinite 0.7s; }
+.avatarRight3 { transform: translateX(5px);   animation: float 5.5s ease-in-out infinite 1.2s; }
+
+/* ── Center Column ────────────────────────── */
+.center {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s var(--transition-base) 0.1s, transform 1s var(--transition-base) 0.1s;
+}
+
+.center.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 80px 1fr 80px;
+  }
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .avatarsLeft,
+  .avatarsRight {
+    flex-direction: row;
+    justify-content: center;
+    transform: translateY(-20px);
+    order: 2;
+    gap: var(--space-6);
+  }
+
+  .avatarsRight {
+    transform: translateY(20px);
+    order: 3;
+  }
+
+  .avatarsLeft.visible,
+  .avatarsRight.visible {
+    transform: translateY(0);
+  }
+
+  .avatarLeft1, .avatarLeft2, .avatarLeft3,
+  .avatarRight1, .avatarRight2, .avatarRight3 {
+    transform: none;
+    animation: none;
+  }
+
+  .center {
+    order: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .avatarsLeft,
+  .avatarsRight {
+    display: none;
+  }
+  
+  .quote {
+    padding: var(--space-8);
+  }
+}

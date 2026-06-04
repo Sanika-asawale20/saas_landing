@@ -1,0 +1,105 @@
+/* ============================================
+   Footer.module.css
+   ============================================ */
+
+.footer {
+  background-color: var(--color-footer-bg);
+  padding-block: var(--space-20) var(--space-12);
+  color: var(--color-footer-text);
+}
+
+.inner {
+  position: relative;
+}
+
+/* ── Columns ──────────────────────────────── */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-12);
+  margin-bottom: var(--space-20);
+}
+
+.colTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  margin-bottom: var(--space-8);
+  color: var(--color-footer-text);
+  letter-spacing: -0.01em;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.footerLink {
+  font-size: var(--fs-sm);
+  color: rgba(31, 41, 31, 0.7); /* Muted version of footer text */
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: inline-block;
+}
+
+.footerLink:hover {
+  color: var(--color-coral);
+  transform: translateX(4px);
+}
+
+.address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.address p {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  max-width: 200px;
+  color: rgba(31, 41, 31, 0.7);
+}
+
+/* ── Divider ──────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: var(--space-8);
+}
+
+/* ── Bottom ───────────────────────────────── */
+.copyright {
+  font-size: var(--fs-xs);
+  color: rgba(31, 41, 31, 0.5);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 1024px) {
+  .columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-16) var(--space-12);
+  }
+}
+
+@media (max-width: 540px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    text-align: center;
+  }
+
+  .address {
+    align-items: center;
+  }
+
+  .address p {
+    max-width: 100%;
+  }
+
+  .footerLink:hover {
+    transform: translateY(-2px);
+  }
+}

@@ -1,0 +1,40 @@
+/* ============================================
+   CircleImage.module.css
+   ============================================ */
+
+.circle {
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 3px solid #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Size Presets ─────────────────────────── */
+.circle--sm {
+  width: 56px;
+  height: 56px;
+}
+
+.circle--md {
+  width: 90px;
+  height: 90px;
+}
+
+.circle--lg {
+  width: 130px;
+  height: 130px;
+}
+
+.circle--xl {
+  width: 340px;
+  height: 340px;
+  border: none;
+}

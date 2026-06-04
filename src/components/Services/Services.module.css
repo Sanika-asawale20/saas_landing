@@ -1,0 +1,198 @@
+/* ============================================
+   Services.module.css
+   ============================================ */
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-20);
+  align-items: center;
+}
+
+/* ── Image Column ─────────────────────────── */
+.imageCol {
+  position: relative;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: 
+    opacity 0.8s var(--transition-base),
+    transform 0.8s var(--transition-base);
+}
+
+.imageCol.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.imageWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.mainImage {
+  position: relative;
+  z-index: 2;
+  width: min(380px, 85vw) !important;
+  height: min(380px, 85vw) !important;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-full);
+}
+
+/* Triangles around the circle image */
+.triangleLeft {
+  position: absolute;
+  left: -25px;
+  top: 40%;
+  width: 55px;
+  height: 50px;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.triangleRight {
+  position: absolute;
+  right: -15px;
+  bottom: 15%;
+  width: 45px;
+  height: 40px;
+  z-index: 3;
+  opacity: 0.8;
+}
+
+/* ── Text Column ──────────────────────────── */
+.textCol {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: 
+    opacity 0.8s var(--transition-base) 0.1s,
+    transform 0.8s var(--transition-base) 0.1s;
+}
+
+.textCol.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+  letter-spacing: -0.02em;
+}
+
+/* Coral underline — "progress" */
+.hlUnderline {
+  position: relative;
+  display: inline-block;
+}
+
+.hlUnderline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0.15em;
+  width: 100%;
+  height: 0.1em;
+  background-color: var(--color-coral);
+  border-radius: var(--radius-full);
+  z-index: -1;
+}
+
+.body {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: var(--space-10);
+}
+
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color var(--transition-fast);
+}
+
+.readMore::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text);
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.readMore:hover {
+  color: var(--color-coral);
+}
+
+.readMore:hover::after {
+  background-color: var(--color-coral);
+  transform: scaleX(0.5);
+}
+
+.arrow {
+  transition: transform var(--transition-fast);
+}
+
+.readMore:hover .arrow {
+  transform: translateX(6px);
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 992px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+    text-align: center;
+  }
+
+  .imageCol {
+    transform: translateY(30px);
+  }
+
+  .imageCol.visible {
+    transform: translateY(0);
+  }
+
+  .textCol {
+    transform: translateY(30px);
+  }
+
+  .textCol.visible {
+    transform: translateY(0);
+  }
+
+  .body {
+    margin-inline: auto;
+  }
+
+  .readMore {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainImage {
+    width: 300px !important;
+    height: 300px !important;
+  }
+
+  .triangleLeft,
+  .triangleRight {
+    display: none;
+  }
+}

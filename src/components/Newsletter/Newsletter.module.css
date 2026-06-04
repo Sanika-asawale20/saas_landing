@@ -1,0 +1,139 @@
+/* ============================================
+   Newsletter.module.css
+   ============================================ */
+
+.newsletter {
+  background-color: var(--color-footer-bg);
+  padding-block: var(--space-32) var(--space-20);
+  overflow: hidden;
+  position: relative;
+}
+
+.inner {
+  position: relative;
+}
+
+.content {
+  position: relative;
+  text-align: center;
+  max-width: 800px;
+  margin-inline: auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s var(--transition-base), transform 1s var(--transition-base);
+}
+
+.content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.purpleBlob {
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 140px;
+  height: 160px;
+  z-index: 0;
+  transform: rotate(-15deg);
+  opacity: 0.8;
+}
+
+.curlDecor {
+  position: absolute;
+  bottom: -40px;
+  left: -20px;
+  width: 180px;
+  height: 90px;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+  letter-spacing: -0.03em;
+  position: relative;
+  z-index: 1;
+}
+
+.subtext {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-12);
+  max-width: 480px;
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Form ─────────────────────────────────── */
+.form {
+  display: flex;
+  gap: var(--space-4);
+  max-width: 540px;
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.input {
+  flex: 1;
+  padding: var(--space-5) var(--space-8);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  background-color: var(--color-bg);
+  transition: 
+    border-color var(--transition-fast), 
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 4px rgba(255, 87, 87, 0.1);
+  transform: translateY(-2px);
+}
+
+.submitBtn {
+  box-shadow: var(--shadow-md);
+}
+
+.successMsg {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-footer-text);
+  background-color: rgba(255, 255, 255, 0.5);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-md);
+  display: inline-block;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 768px) {
+  .newsletter {
+    padding-block: var(--space-20) var(--space-12);
+  }
+
+  .form {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .input {
+    width: 100%;
+    text-align: center;
+  }
+
+  .purpleBlob, .curlDecor {
+    display: none;
+  }
+}

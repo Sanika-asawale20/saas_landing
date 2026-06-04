@@ -1,0 +1,210 @@
+/* ============================================
+   Hero.module.css
+   ============================================ */
+
+.hero {
+  padding-top: var(--space-32);
+  padding-bottom: var(--space-20);
+  overflow: hidden;
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.inner {
+  position: relative;
+}
+
+/* ── Headline ─────────────────────────────── */
+.headlineWrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: var(--space-10);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--fs-4xl);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--color-text);
+  letter-spacing: -0.04em;
+  max-width: 1100px;
+}
+
+.line {
+  display: block;
+}
+
+/* ── Highlight Styles ─────────────────────── */
+/* Coral underline — "thinkers" */
+.hlUnderline {
+  position: relative;
+  display: inline-block;
+}
+
+.hlUnderline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0.15em;
+  width: 100%;
+  height: 0.1em;
+  background-color: var(--color-coral);
+  border-radius: var(--radius-full);
+  z-index: -1;
+}
+
+/* Pink background chip — "changing" */
+.hlPink {
+  background-color: var(--color-pink-hl);
+  padding: 0 0.2em;
+  border-radius: var(--radius-md);
+  display: inline-block;
+}
+
+/* Green background chip — "status" */
+.hlGreen {
+  background-color: var(--color-green-hl);
+  padding: 0 0.2em;
+  border-radius: var(--radius-md);
+  display: inline-block;
+}
+
+/* ── Decorative Shapes ────────────────────── */
+.purpleShape {
+  position: absolute;
+  right: 5%;
+  top: -20px;
+  width: 80px;
+  height: 100px;
+  pointer-events: none;
+  transform: rotate(15deg);
+  opacity: 0.9;
+}
+
+.squiggleCoral {
+  position: absolute;
+  left: -60px;
+  top: 120px;
+  width: 200px;
+  height: 120px;
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: -1;
+}
+
+/* ── Subtext ──────────────────────────────── */
+.subtext {
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 520px;
+  margin-bottom: var(--space-16);
+}
+
+/* ── Team Photos Grid ─────────────────────── */
+.photosGrid {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-top: var(--space-12);
+}
+
+.photosGrid > * {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Staggered floating animations */
+.photo1 { position: absolute; left: 0%;   top: 100px; transform: scale(1.1); animation-delay: 0s; }
+.photo2 { position: absolute; left: 15%;  top: 20px;  transform: scale(0.9); animation-delay: 0.5s; }
+.photo3 { position: absolute; left: 32%;  top: 110px; transform: scale(1.2); animation-delay: 1s; }
+.photo4 { position: absolute; left: 50%;  top: 30px;  transform: scale(1.0); animation-delay: 1.5s; }
+.photo5 { position: absolute; left: 68%;  top: 90px;  transform: scale(1.1); animation-delay: 2s; }
+.photo6 { position: absolute; left: 85%;  top: 20px;  transform: scale(0.95); animation-delay: 2.5s; }
+
+/* ── Entrance Animation ───────────────────── */
+.hero .headline,
+.hero .subtext,
+.hero .photosGrid {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 
+    opacity 1s var(--transition-base),
+    transform 1s var(--transition-base);
+}
+
+.hero .subtext { transition-delay: 0.2s; }
+.hero .photosGrid { transition-delay: 0.4s; }
+
+.visible .headline,
+.visible .subtext,
+.visible .photosGrid {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 1200px) {
+  .photo6 { display: none; }
+  .photo1 { left: 5%; }
+  .photo2 { left: 22%; }
+  .photo3 { left: 45%; }
+  .photo4 { left: 68%; }
+  .photo5 { left: 85%; }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    padding-top: var(--space-24);
+  }
+
+  .purpleShape {
+    right: 0;
+    width: 60px;
+    height: 75px;
+  }
+
+  .photo5 { display: none; }
+  .photosGrid { height: 220px; }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-16);
+    min-height: auto;
+  }
+
+  .headline {
+    font-size: var(--fs-3xl);
+  }
+
+  .squiggleCoral { display: none; }
+
+  .photosGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: var(--space-6);
+    height: auto;
+    padding-block: var(--space-8);
+  }
+
+  .photo1, .photo2, .photo3,
+  .photo4, .photo5, .photo6 {
+    position: static;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    animation: none; /* Disable float on mobile grid for cleaner look */
+  }
+}
+
+@media (max-width: 480px) {
+  .photosGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+}
